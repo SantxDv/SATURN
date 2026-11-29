@@ -82,129 +82,383 @@
       </div></div>
     </section>
 
+    <!-- 02 · Overview -->
     <section class="slide" id="s-overview" data-title="Meet Saturn" data-transition="fade">
-      <div class="slide__inner"><div class="slide__content placeholder">
-        <div>
-          <p class="eyebrow" data-reveal>Chapter 02</p>
-          <h2 class="display" data-split>Meet Saturn</h2>
-          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+      <div class="slide__inner"><div class="slide__content split">
+        <div class="saturn-anchor" data-tilt="-6"></div>
+        <div class="split__copy">
+          <p class="eyebrow" data-reveal>02 · Overview</p>
+          <h2 class="display" data-split>Meet the <em>ringed giant</em></h2>
+          <p class="lead" data-reveal>Saturn is the sixth planet from the Sun and the second biggest, after Jupiter. It is a <strong>gas giant</strong>: a huge ball made mostly of hydrogen and helium, with no solid ground to stand on.</p>
+          <p class="lead" data-reveal>People have watched it for thousands of years. It is the farthest planet you can easily see with your eyes alone, and it is named after the Roman god of farming.</p>
+          <dl class="stats stats--4">
+            <div class="stat" data-reveal><dt>Order from the Sun</dt><dd><span data-count="6">0</span><small>th</small></dd></div>
+            <div class="stat" data-reveal><dt>Distance from the Sun</dt><dd><span data-count="1.4" data-decimals="1">0</span><small>billion km</small></dd></div>
+            <div class="stat" data-reveal><dt>Size rank</dt><dd><span data-count="2">0</span><small>nd largest</small></dd></div>
+            <div class="stat" data-reveal><dt>Known moons</dt><dd><span data-count="274">0</span><small>and counting</small></dd></div>
+          </dl>
         </div>
       </div></div>
     </section>
+
+    <!-- 03 · Size -->
     <section class="slide" id="s-size" data-title="How big is it?" data-transition="zoom">
-      <div class="slide__inner"><div class="slide__content placeholder">
-        <div>
-          <p class="eyebrow" data-reveal>Chapter 03</p>
-          <h2 class="display" data-split>How big is it?</h2>
-          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+      <div class="slide__inner"><div class="slide__content split split--visual-left">
+        <div class="compare" data-reveal="fade">
+          <div class="saturn-anchor compare__anchor" data-tilt="0"></div>
+          <canvas class="compare__canvas" aria-hidden="true"></canvas>
+          <div class="compare__earth" aria-hidden="true"><span class="compare__earth-dot"></span><span class="compare__earth-label">Earth</span></div>
+          <div class="compare__ruler" aria-hidden="true"><span>116,460 km</span></div>
+        </div>
+        <div class="split__copy">
+          <p class="eyebrow" data-reveal>03 · Size</p>
+          <h2 class="display" data-split>How <em>big</em> is it?</h2>
+          <p class="lead" data-reveal>Saturn is enormous. Pick a way to compare it with our home planet.</p>
+          <div class="tabs" role="tablist" aria-label="Compare Saturn with Earth" data-reveal>
+            <button class="tab is-active" role="tab" aria-selected="true" data-mode="width">Width</button>
+            <button class="tab" role="tab" aria-selected="false" data-mode="volume">Volume</button>
+            <button class="tab" role="tab" aria-selected="false" data-mode="mass">Mass</button>
+          </div>
+          <div class="compare__readout" data-reveal aria-live="polite">
+            <p class="compare__big"><span class="compare__num">9</span><span class="compare__unit">Earths</span></p>
+            <p class="compare__text">would fit side by side across Saturn’s middle. Saturn is 116,460 km wide. Earth is only 12,742 km wide.</p>
+          </div>
         </div>
       </div></div>
     </section>
+
+    <!-- 04 · Float -->
     <section class="slide" id="s-float" data-title="A planet that could float" data-transition="parallax">
-      <div class="slide__inner"><div class="slide__content placeholder">
-        <div>
-          <p class="eyebrow" data-reveal>Chapter 04</p>
-          <h2 class="display" data-split>A planet that could float</h2>
-          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+      <div class="slide__inner"><div class="slide__content split">
+        <div class="split__copy" data-depth="0.4">
+          <p class="eyebrow" data-reveal>04 · Density</p>
+          <h2 class="display" data-split>A planet that could <em>float</em></h2>
+          <p class="lead" data-reveal>Saturn is huge, but it is very light for its size. It is the <strong>only planet less dense than water</strong>. If you found a bathtub big enough, Saturn would float!</p>
+          <div class="density" data-reveal>
+            <p class="density__title">Density <span>(grams per cm³)</span></p>
+            <div class="density__row"><span>Saturn</span><div class="density__track"><i style="--v:.125"></i></div><b data-count="0.69" data-decimals="2">0</b></div>
+            <div class="density__row density__row--water"><span>Water</span><div class="density__track"><i style="--v:.181"></i></div><b data-count="1" data-decimals="2">0</b></div>
+            <div class="density__row density__row--earth"><span>Earth</span><div class="density__track"><i style="--v:1"></i></div><b data-count="5.51" data-decimals="2">0</b></div>
+          </div>
+          <p class="note" data-reveal>Of course, that bathtub would need to be over 120,000 km wide.</p>
+        </div>
+        <div class="tub" data-depth="1.2" aria-hidden="true">
+          <div class="saturn-anchor tub__anchor" data-tilt="4" data-bob="true"></div>
+          <svg class="tub__wave tub__wave--back" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 60 Q150 20 300 60 T600 60 T900 60 T1200 60 V200 H0Z"/></svg>
+          <svg class="tub__wave tub__wave--front" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 70 Q150 110 300 70 T600 70 T900 70 T1200 70 V200 H0Z"/></svg>
+          <div class="tub__water"></div>
         </div>
       </div></div>
     </section>
+
+    <!-- 05 · Days & years -->
     <section class="slide" id="s-time" data-title="Days & years" data-transition="fade">
-      <div class="slide__inner"><div class="slide__content placeholder">
-        <div>
-          <p class="eyebrow" data-reveal>Chapter 05</p>
-          <h2 class="display" data-split>Days & years</h2>
-          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+      <div class="slide__inner"><div class="slide__content split split--visual-left">
+        <div class="orbit" data-reveal="scale" aria-hidden="true">
+          <svg class="orbit__svg" viewBox="-300 -300 600 600">
+            <defs>
+              <radialGradient id="sun-g"><stop offset="0" stop-color="#fff6d8"/><stop offset=".35" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle class="orbit__path" r="82"/>
+            <circle class="orbit__path orbit__path--saturn" r="250"/>
+            <circle r="60" fill="url(#sun-g)"/>
+            <circle r="18" fill="#fff3cf"/>
+            <g class="orbit__earth"><circle r="7" fill="#6fb3ff"/><circle r="13" fill="#6fb3ff" opacity=".2"/></g>
+            <g class="orbit__saturn"><ellipse rx="22" ry="6" fill="none" stroke="#e8c27a" stroke-width="2.5" transform="rotate(-16)"/><circle r="11" fill="#e3c58e"/></g>
+          </svg>
+          <div class="orbit__readout"><span class="orbit__years">0.0</span><small>Earth years</small></div>
+        </div>
+        <div class="split__copy">
+          <p class="eyebrow" data-reveal>05 · Time</p>
+          <h2 class="display" data-split>Short days, <em>long</em> years</h2>
+          <div class="duo">
+            <div class="duo__card" data-reveal>
+              <p class="duo__label">One day</p>
+              <p class="duo__value"><span data-count="10">0</span>h <span data-count="33">0</span>m</p>
+              <p class="duo__text">Saturn spins very fast. A full turn takes less than half an Earth day.</p>
+            </div>
+            <div class="duo__card" data-reveal>
+              <p class="duo__label">One year</p>
+              <p class="duo__value"><span data-count="29.4" data-decimals="1">0</span> <small>Earth years</small></p>
+              <p class="duo__text">Saturn is so far away that one trip around the Sun takes almost 30 of our years.</p>
+            </div>
+          </div>
+          <form class="age" data-reveal onsubmit="return false">
+            <label for="age-input">How old are you?</label>
+            <div class="age__row">
+              <input id="age-input" type="number" min="1" max="120" value="30" inputmode="numeric">
+              <p class="age__out" aria-live="polite">On Saturn you would be <b>1.0</b> year old.</p>
+            </div>
+          </form>
         </div>
       </div></div>
     </section>
+
+    <!-- 06 · Rings -->
     <section class="slide" id="s-rings" data-title="The rings" data-transition="zoom">
-      <div class="slide__inner"><div class="slide__content placeholder">
-        <div>
-          <p class="eyebrow" data-reveal>Chapter 06</p>
-          <h2 class="display" data-split>The rings</h2>
-          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+      <div class="slide__inner"><div class="slide__content rings-intro">
+        <div class="saturn-anchor rings-intro__anchor" data-tilt="36"></div>
+        <div class="rings-intro__copy">
+          <p class="eyebrow" data-reveal>06 · The rings</p>
+          <h2 class="display" data-split>Crowns of <em>ice</em></h2>
+          <p class="lead" data-reveal>Saturn’s rings are made of billions of pieces of ice and rock. Some are as small as a grain of sand. Others are as big as a house. Each piece circles the planet like a tiny moon.</p>
         </div>
+        <dl class="stats stats--3 rings-intro__stats">
+          <div class="stat" data-reveal><dt>Across</dt><dd><span data-count="282000">0</span><small>km</small></dd></div>
+          <div class="stat" data-reveal><dt>Thickness, in most places</dt><dd><span data-count="10">0</span><small>metres</small></dd></div>
+          <div class="stat" data-reveal><dt>Made of water ice</dt><dd><span data-count="95">0</span><small>% or more</small></dd></div>
+        </dl>
+        <p class="rings-intro__quote" data-reveal>If you shrank the rings to the width of a football field, they would be thousands of times thinner than a sheet of paper.</p>
       </div></div>
     </section>
+
+    <!-- 07 · Ring explorer -->
     <section class="slide" id="s-ring-explorer" data-title="Ring explorer" data-transition="fade">
-      <div class="slide__inner"><div class="slide__content placeholder">
-        <div>
-          <p class="eyebrow" data-reveal>Chapter 07</p>
-          <h2 class="display" data-split>Ring explorer</h2>
-          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+      <div class="slide__inner"><div class="slide__content split split--visual-left explorer">
+        <div class="explorer__visual" data-reveal="scale">
+          <svg class="explorer__svg" viewBox="-490 -250 980 500" role="img" aria-label="Diagram of Saturn's rings. Choose a ring to learn about it."></svg>
+          <p class="explorer__tip">Tap a ring</p>
+        </div>
+        <div class="split__copy">
+          <p class="eyebrow" data-reveal>07 · Interactive</p>
+          <h2 class="display display--md" data-split>Ring <em>explorer</em></h2>
+          <div class="chips" role="tablist" aria-label="Saturn's rings" data-reveal></div>
+          <article class="panel explorer__panel" data-reveal aria-live="polite">
+            <p class="panel__kicker"></p>
+            <h3 class="panel__title"></h3>
+            <p class="panel__text"></p>
+            <dl class="panel__facts"></dl>
+          </article>
         </div>
       </div></div>
     </section>
+
+    <!-- 08 · Moons -->
     <section class="slide" id="s-moons" data-title="A family of moons" data-transition="zoom">
-      <div class="slide__inner"><div class="slide__content placeholder">
-        <div>
-          <p class="eyebrow" data-reveal>Chapter 08</p>
-          <h2 class="display" data-split>A family of moons</h2>
-          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+      <div class="slide__inner"><div class="slide__content split split--visual-left moons">
+        <div class="moons__system" data-reveal="fade">
+          <div class="saturn-anchor moons__anchor" data-tilt="0"></div>
+          <svg class="moons__svg" viewBox="-500 -500 1000 1000" role="group" aria-label="Saturn and seven of its moons. Choose a moon to learn about it."></svg>
+          <p class="moons__note">Orbits not to scale</p>
+        </div>
+        <div class="split__copy">
+          <p class="eyebrow" data-reveal>08 · Moons</p>
+          <h2 class="display display--md" data-split>A family of <em>moons</em></h2>
+          <p class="lead" data-reveal>Saturn has <strong><span data-count="274">0</span> known moons</strong>, more than any other planet. Most are tiny rocks only a few kilometres wide. Seven are big and round. Choose one.</p>
+          <article class="panel moon-card" data-reveal aria-live="polite">
+            <div class="moon-card__orb" aria-hidden="true"></div>
+            <div>
+              <p class="panel__kicker"></p>
+              <h3 class="panel__title"></h3>
+              <p class="panel__text"></p>
+              <dl class="panel__facts"></dl>
+            </div>
+          </article>
         </div>
       </div></div>
     </section>
+
+    <!-- 09 · Titan -->
     <section class="slide" id="s-titan" data-title="Titan" data-transition="slide">
-      <div class="slide__inner"><div class="slide__content placeholder">
-        <div>
-          <p class="eyebrow" data-reveal>Chapter 09</p>
-          <h2 class="display" data-split>Titan</h2>
-          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+      <div class="slide__inner"><div class="slide__content split world world--titan">
+        <div class="split__copy">
+          <p class="eyebrow" data-reveal>09 · Moon spotlight</p>
+          <h2 class="display" data-split><em>Titan</em>, the hazy giant</h2>
+          <p class="lead" data-reveal>Titan is Saturn’s biggest moon — <strong>larger than the planet Mercury</strong>. It is the only moon with a thick atmosphere, and its sky is orange and hazy.</p>
+          <p class="lead" data-reveal>Titan has rain, rivers, lakes and seas. But they are not water: they are liquid <strong>methane</strong>, the gas we use for cooking, because it is so cold there.</p>
+          <dl class="stats stats--3">
+            <div class="stat" data-reveal><dt>Wide</dt><dd><span data-count="5150">0</span><small>km</small></dd></div>
+            <div class="stat" data-reveal><dt>Surface</dt><dd>−<span data-count="179">0</span><small>°C</small></dd></div>
+            <div class="stat" data-reveal><dt>Dragonfly arrives</dt><dd><span data-count="2034" data-duration="1600">0</span><small>NASA drone</small></dd></div>
+          </dl>
+        </div>
+        <div class="world__visual" data-reveal="scale">
+          <div class="saturn-anchor world__saturn" data-tilt="-10" data-opacity="0.55"></div>
+          <div class="globe globe--titan">
+            <div class="globe__surface"></div>
+            <div class="globe__haze"></div>
+            <div class="globe__shade"></div>
+          </div>
+          <button class="btn btn--ghost world__toggle" type="button" aria-pressed="false">See through the haze</button>
         </div>
       </div></div>
     </section>
+
+    <!-- 10 · Enceladus -->
     <section class="slide" id="s-enceladus" data-title="Enceladus" data-transition="slide">
-      <div class="slide__inner"><div class="slide__content placeholder">
-        <div>
-          <p class="eyebrow" data-reveal>Chapter 10</p>
-          <h2 class="display" data-split>Enceladus</h2>
-          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+      <div class="slide__inner"><div class="slide__content split split--visual-left world world--enceladus">
+        <div class="world__visual" data-reveal="scale">
+          <div class="globe globe--enceladus">
+            <div class="globe__surface"></div>
+            <div class="globe__stripes"></div>
+            <div class="globe__shade"></div>
+          </div>
+          <div class="plumes" aria-hidden="true"></div>
+          <button class="btn btn--ghost world__toggle" type="button">Fire the geysers</button>
+        </div>
+        <div class="split__copy">
+          <p class="eyebrow eyebrow--ice" data-reveal>10 · Moon spotlight</p>
+          <h2 class="display" data-split><em class="ice">Enceladus</em>, the ocean moon</h2>
+          <p class="lead" data-reveal>Enceladus is small — about as wide as the state of Arizona. It is covered in clean, bright ice, so it shines like fresh snow.</p>
+          <p class="lead" data-reveal>Under the ice is a <strong>salty ocean of liquid water</strong>. Giant jets shoot water and ice into space through cracks called “tiger stripes”. Scientists think it is one of the best places to look for life beyond Earth.</p>
+          <dl class="stats stats--3">
+            <div class="stat" data-reveal><dt>Wide</dt><dd><span data-count="504">0</span><small>km</small></dd></div>
+            <div class="stat" data-reveal><dt>Jets found</dt><dd><span data-count="101">0</span><small>geysers</small></dd></div>
+            <div class="stat" data-reveal><dt>Surface</dt><dd>−<span data-count="198">0</span><small>°C</small></dd></div>
+          </dl>
         </div>
       </div></div>
     </section>
+
+    <!-- 11 · Atmosphere -->
     <section class="slide" id="s-atmosphere" data-title="Atmosphere & storms" data-transition="parallax">
-      <div class="slide__inner"><div class="slide__content placeholder">
-        <div>
-          <p class="eyebrow" data-reveal>Chapter 11</p>
-          <h2 class="display" data-split>Atmosphere & storms</h2>
-          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+      <div class="slide__inner"><div class="slide__content atmo">
+        <div class="atmo__head" data-depth="0.3">
+          <p class="eyebrow" data-reveal>11 · Weather</p>
+          <h2 class="display display--md" data-split>Wild <em>winds</em> &amp; a giant hexagon</h2>
+        </div>
+        <div class="atmo__col" data-depth="0.6">
+          <div class="panel" data-reveal>
+            <p class="panel__kicker">What the air is made of</p>
+            <div class="mix" role="img" aria-label="Saturn's atmosphere: about 96 percent hydrogen, 3 percent helium, 1 percent other gases">
+              <span class="mix__h" style="--w:96.3%"></span><span class="mix__he" style="--w:3.25%"></span><span class="mix__o" style="--w:.45%"></span>
+            </div>
+            <ul class="mix__legend">
+              <li><i class="mix__h"></i>Hydrogen <b>96%</b></li>
+              <li><i class="mix__he"></i>Helium <b>3%</b></li>
+              <li><i class="mix__o"></i>Methane &amp; others <b>1%</b></li>
+            </ul>
+          </div>
+          <div class="panel" data-reveal>
+            <p class="panel__kicker">Top wind speed</p>
+            <p class="big-num"><span data-count="1800">0</span><small>km/h</small></p>
+            <p class="panel__text">That is about five times stronger than the worst hurricanes on Earth.</p>
+          </div>
+        </div>
+        <div class="hexagon" data-depth="1" data-reveal="scale" aria-hidden="true">
+          <svg viewBox="-200 -200 400 400" class="hexagon__svg">
+            <defs>
+              <radialGradient id="pole-g"><stop offset="0" stop-color="#3b4a6b"/><stop offset=".6" stop-color="#5a5a62"/><stop offset="1" stop-color="#c9a873"/></radialGradient>
+            </defs>
+            <circle r="190" fill="url(#pole-g)"/>
+            <g class="hexagon__swirl">
+              <circle r="160" fill="none" stroke="#e8d3a6" stroke-opacity=".12" stroke-width="14" stroke-dasharray="40 30"/>
+              <circle r="120" fill="none" stroke="#e8d3a6" stroke-opacity=".1" stroke-width="10" stroke-dasharray="30 26"/>
+              <circle r="50" fill="none" stroke="#9fb4d8" stroke-opacity=".3" stroke-width="16" stroke-dasharray="20 14"/>
+            </g>
+            <g class="hexagon__shape">
+              <polygon points="0,-140 121,-70 121,70 0,140 -121,70 -121,-70" fill="none" stroke="#f6dca4" stroke-width="8" stroke-linejoin="round" opacity=".25"/>
+              <polygon points="0,-140 121,-70 121,70 0,140 -121,70 -121,-70" fill="none" stroke="#f6dca4" stroke-width="2.5" stroke-linejoin="round" class="hexagon__line"/>
+            </g>
+            <circle r="18" fill="#203050"/>
+          </svg>
+          <p class="hexagon__cap">North pole, seen from above</p>
+        </div>
+        <div class="atmo__col" data-depth="0.8">
+          <div class="panel" data-reveal>
+            <p class="panel__kicker">The hexagon</p>
+            <p class="panel__text">At Saturn’s north pole, a jet stream flows in a <strong>six-sided shape</strong>. Each side is longer than Earth is wide. No one knows exactly why it has six sides.</p>
+          </div>
+          <div class="panel" data-reveal>
+            <p class="panel__kicker">Great storms</p>
+            <p class="panel__text">About every 30 years, a huge white storm bursts out and wraps all the way around the planet. The last one began in 2010.</p>
+          </div>
         </div>
       </div></div>
     </section>
+
+    <!-- 12 · Cassini -->
     <section class="slide" id="s-cassini" data-title="The Cassini mission" data-transition="zoom">
-      <div class="slide__inner"><div class="slide__content placeholder">
-        <div>
-          <p class="eyebrow" data-reveal>Chapter 12</p>
-          <h2 class="display" data-split>The Cassini mission</h2>
-          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+      <div class="slide__inner"><div class="slide__content cassini">
+        <div class="saturn-anchor cassini__anchor" data-tilt="-4"></div>
+        <svg class="cassini__path" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-20 520 C 220 470, 420 380, 560 300 S 820 170, 900 230" />
+        </svg>
+        <div class="cassini__craft" aria-hidden="true">
+          <svg viewBox="0 0 60 60"><g fill="none" stroke="#efe8d8" stroke-width="1.6"><path d="M30 6a14 6 0 1 0 .01 0z" fill="#efe8d8" fill-opacity=".12"/><path d="M30 12v14"/><rect x="24" y="26" width="12" height="18" rx="2" fill="#e8c27a" fill-opacity=".35"/><path d="M36 34l14 8M24 34l-14 8M30 44v8"/></g></svg>
         </div>
+        <div class="cassini__copy">
+          <p class="eyebrow" data-reveal>12 · Exploration</p>
+          <h2 class="display display--md" data-split>The <em>Cassini</em> mission</h2>
+          <p class="lead" data-reveal>Cassini was a spacecraft built by NASA, Europe and Italy. It circled Saturn for 13 years and sent home a flood of pictures and discoveries.</p>
+        </div>
+        <ol class="timeline" data-reveal></ol>
+        <article class="panel timeline__panel" data-reveal aria-live="polite">
+          <p class="panel__kicker"></p>
+          <h3 class="panel__title"></h3>
+          <p class="panel__text"></p>
+        </article>
+        <dl class="stats stats--4 cassini__stats">
+          <div class="stat" data-reveal><dt>Years at Saturn</dt><dd><span data-count="13">0</span></dd></div>
+          <div class="stat" data-reveal><dt>Orbits</dt><dd><span data-count="294">0</span></dd></div>
+          <div class="stat" data-reveal><dt>Pictures taken</dt><dd><span data-count="453048">0</span></dd></div>
+          <div class="stat" data-reveal><dt>Final dives</dt><dd><span data-count="22">0</span></dd></div>
+        </dl>
       </div></div>
     </section>
+
+    <!-- 13 · Observe -->
     <section class="slide" id="s-observe" data-title="How to see it" data-transition="fade">
-      <div class="slide__inner"><div class="slide__content placeholder">
-        <div>
-          <p class="eyebrow" data-reveal>Chapter 13</p>
-          <h2 class="display" data-split>How to see it</h2>
-          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+      <div class="slide__inner"><div class="slide__content split observe">
+        <div class="split__copy">
+          <p class="eyebrow" data-reveal>13 · Stargazing</p>
+          <h2 class="display display--md" data-split>See it <em>yourself</em></h2>
+          <ol class="steps">
+            <li data-reveal><b>Pick a night.</b> Saturn is up for most of the year. It looks best around “opposition”, when Earth passes between Saturn and the Sun.</li>
+            <li data-reveal><b>Find a steady golden star.</b> Use a free sky app. Planets shine with a calm light — they don’t twinkle much.</li>
+            <li data-reveal><b>Grab a telescope.</b> Even a small one, at 25× zoom or more, shows the rings. You may spot Titan too!</li>
+            <li data-reveal><b>Watch the tilt.</b> In 2025 the rings turned edge-on and almost vanished. Now they are slowly opening again.</li>
+          </ol>
+        </div>
+        <div class="scope" data-reveal="scale">
+          <div class="scope__view">
+            <div class="saturn-anchor scope__anchor" data-tilt="-8"></div>
+            <span class="scope__titan" aria-hidden="true"></span>
+          </div>
+          <div class="scope__controls">
+            <label for="zoom" class="scope__label">Zoom: <b class="scope__level">Small telescope · 30×</b></label>
+            <input id="zoom" class="range" type="range" min="0" max="3" step="1" value="2" aria-valuetext="Small telescope, 30 times">
+            <div class="scope__ticks" aria-hidden="true"><span>Eyes</span><span>Binoculars</span><span>Telescope</span><span>Big scope</span></div>
+          </div>
         </div>
       </div></div>
     </section>
+
+    <!-- 14 · Fun facts -->
     <section class="slide" id="s-facts" data-title="Fun facts" data-transition="parallax">
-      <div class="slide__inner"><div class="slide__content placeholder">
-        <div>
-          <p class="eyebrow" data-reveal>Chapter 14</p>
-          <h2 class="display" data-split>Fun facts</h2>
-          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+      <div class="slide__inner"><div class="slide__content facts">
+        <div class="facts__head" data-depth="0.3">
+          <p class="eyebrow" data-reveal>14 · Did you know?</p>
+          <h2 class="display display--md" data-split>Eight <em>surprising</em> facts</h2>
+          <p class="lead" data-reveal>Tap a card to flip it.</p>
         </div>
+        <ul class="cards" data-depth="0.9">
+          <li class="card" data-reveal><button class="card__btn" type="button" aria-pressed="false"><span class="card__face card__front"><i>01</i><b>No ground to stand on</b><span class="card__flip">Flip</span></span><span class="card__face card__back">If you tried to land, you would sink through thicker and thicker gas, toward a hot, crushing core.</span></button></li>
+          <li class="card" data-reveal><button class="card__btn" type="button" aria-pressed="false"><span class="card__face card__front"><i>02</i><b>It’s a squashed ball</b><span class="card__flip">Flip</span></span><span class="card__face card__back">Saturn spins so fast that it bulges. It is about 10% wider at the middle than from pole to pole.</span></button></li>
+          <li class="card" data-reveal><button class="card__btn" type="button" aria-pressed="false"><span class="card__face card__front"><i>03</i><b>It may rain diamonds</b><span class="card__flip">Flip</span></span><span class="card__face card__back">Scientists think lightning may turn gas into soot that gets squeezed into diamonds deep inside.</span></button></li>
+          <li class="card" data-reveal><button class="card__btn" type="button" aria-pressed="false"><span class="card__face card__front"><i>04</i><b>The rings can vanish</b><span class="card__flip">Flip</span></span><span class="card__face card__back">About every 15 years the rings line up edge-on with Earth and almost disappear. It last happened in 2025.</span></button></li>
+          <li class="card" data-reveal><button class="card__btn" type="button" aria-pressed="false"><span class="card__face card__front"><i>05</i><b>Sunlight is slow to arrive</b><span class="card__flip">Flip</span></span><span class="card__face card__back">Light from the Sun takes about 80 minutes to reach Saturn. It reaches Earth in just 8.</span></button></li>
+          <li class="card" data-reveal><button class="card__btn" type="button" aria-pressed="false"><span class="card__face card__front"><i>06</i><b>It makes its own heat</b><span class="card__flip">Flip</span></span><span class="card__face card__back">Saturn gives off more than twice as much energy as it gets from the Sun.</span></button></li>
+          <li class="card" data-reveal><button class="card__btn" type="button" aria-pressed="false"><span class="card__face card__front"><i>07</i><b>You’d weigh about the same</b><span class="card__flip">Flip</span></span><span class="card__face card__back">At the cloud tops, Saturn’s gravity is only about 7% stronger than Earth’s — because it is so light for its size.</span></button></li>
+          <li class="card" data-reveal><button class="card__btn" type="button" aria-pressed="false"><span class="card__face card__front"><i>08</i><b>Galileo saw “ears”</b><span class="card__flip">Flip</span></span><span class="card__face card__back">In 1610 Galileo’s small telescope showed bumps on each side. He thought Saturn had ears! The rings were explained in 1659.</span></button></li>
+        </ul>
       </div></div>
     </section>
+
+    <!-- 15 · Quiz & farewell -->
     <section class="slide" id="s-quiz" data-title="Quiz" data-transition="zoom">
-      <div class="slide__inner"><div class="slide__content placeholder">
-        <div>
-          <p class="eyebrow" data-reveal>Chapter 15</p>
-          <h2 class="display" data-split>Quiz</h2>
-          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+      <div class="slide__inner"><div class="slide__content split quiz-slide">
+        <div class="saturn-anchor quiz__anchor" data-tilt="-10"></div>
+        <div class="split__copy quiz">
+          <p class="eyebrow" data-reveal>15 · Final chapter</p>
+          <h2 class="display display--md" data-split>Test your <em>Saturn</em> sense</h2>
+          <div class="quiz__card panel" data-reveal>
+            <div class="quiz__top">
+              <p class="quiz__step">Question <b class="quiz__n">1</b> of <span class="quiz__total">6</span></p>
+              <div class="quiz__bar" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="quiz__body" aria-live="polite"></div>
+          </div>
         </div>
       </div></div>
     </section>
