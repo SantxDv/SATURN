@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Saturn — The Jewel of the Solar System</title>
+  <meta name="description" content="A cinematic journey to Saturn: its size, rings, moons, storms, the Cassini mission and how to see it yourself.">
+  <meta name="theme-color" content="#04050a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='34' rx='29' ry='8' fill='none' stroke='%23e8c27a' stroke-width='3' transform='rotate(-16 32 32)'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23e8c27a'/%3E%3C/svg%3E">
+</head>
+<body>
+  <!-- Backdrop -->
+  <div class="cosmos" aria-hidden="true">
+    <div class="nebula"></div>
+    <canvas id="starfield"></canvas>
+  </div>
+
+  <!-- The one Saturn that travels between slides -->
+  <div class="saturn-stage" id="saturn-stage" aria-hidden="true">
+    <div class="saturn-float">
+      <div class="saturn-glow"></div>
+      <div class="saturn-svg-slot"></div>
+    </div>
+  </div>
+
+  <!-- Chrome -->
+  <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+
+  <header class="topbar">
+    <button class="brand" type="button" aria-label="Back to the first slide">
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="33" rx="29" ry="8" fill="none" stroke="#e8c27a" stroke-width="2" transform="rotate(-16 32 32)"/><circle cx="32" cy="32" r="12" fill="#e8c27a"/></svg>
+      Saturn
+    </button>
+    <div class="chapter" aria-hidden="true"><span class="chapter__text"></span></div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="menu-btn__icon" aria-hidden="true"></span> Chapters
+    </button>
+  </header>
+
+  <nav class="menu" id="menu" aria-label="Chapters" inert>
+    <ol class="menu__list"></ol>
+  </nav>
+
+  <nav aria-label="Slides"><ol class="dots"></ol></nav>
+
+  <div class="controls">
+    <div class="counter" aria-hidden="true"><span class="counter__current">01</span> / <span class="counter__total">15</span></div>
+    <div class="hint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> or scroll</div>
+    <div class="arrows">
+      <button class="arrow" type="button" data-prev aria-label="Previous slide">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3 5 8l5 5"/></svg>
+      </button>
+      <button class="arrow" type="button" data-next aria-label="Next slide">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 3 5 5-5 5"/></svg>
+      </button>
+    </div>
+  </div>
+  <p class="live sr-only" aria-live="polite"></p>
+
+  <!-- Slides -->
+  <main class="deck">
+
+    <section class="slide" id="s-hero" data-title="Saturn" data-transition="zoom">
+      <div class="slide__inner"><div class="slide__content hero">
+        <div class="saturn-anchor" data-tilt="0"></div>
+        <div class="hero__copy">
+          <p class="eyebrow" data-reveal>A journey to the sixth planet</p>
+          <h1 class="display display--xl hero__title" data-split><span class="gold-text">Saturn</span></h1>
+          <p class="hero__subtitle" data-reveal>The jewel of the Solar System</p>
+          <p class="lead" data-reveal>A giant world of gas, wrapped in rings of ice. Let’s travel <strong>1.4 billion kilometres</strong> from the Sun to meet it.</p>
+          <div class="hero__actions" data-reveal>
+            <button class="btn" type="button" data-goto-next>Begin the journey
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+            </button>
+            <div class="hero__meta"><span><b>15</b>Chapters</span><span><b>~10 min</b>Journey</span></div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="s-overview" data-title="Meet Saturn" data-transition="fade">
+      <div class="slide__inner"><div class="slide__content placeholder">
+        <div>
+          <p class="eyebrow" data-reveal>Chapter 02</p>
+          <h2 class="display" data-split>Meet Saturn</h2>
+          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+        </div>
+      </div></div>
+    </section>
+    <section class="slide" id="s-size" data-title="How big is it?" data-transition="zoom">
+      <div class="slide__inner"><div class="slide__content placeholder">
+        <div>
+          <p class="eyebrow" data-reveal>Chapter 03</p>
+          <h2 class="display" data-split>How big is it?</h2>
+          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+        </div>
+      </div></div>
+    </section>
+    <section class="slide" id="s-float" data-title="A planet that could float" data-transition="parallax">
+      <div class="slide__inner"><div class="slide__content placeholder">
+        <div>
+          <p class="eyebrow" data-reveal>Chapter 04</p>
+          <h2 class="display" data-split>A planet that could float</h2>
+          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+        </div>
+      </div></div>
+    </section>
+    <section class="slide" id="s-time" data-title="Days & years" data-transition="fade">
+      <div class="slide__inner"><div class="slide__content placeholder">
+        <div>
+          <p class="eyebrow" data-reveal>Chapter 05</p>
+          <h2 class="display" data-split>Days & years</h2>
+          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+        </div>
+      </div></div>
+    </section>
+    <section class="slide" id="s-rings" data-title="The rings" data-transition="zoom">
+      <div class="slide__inner"><div class="slide__content placeholder">
+        <div>
+          <p class="eyebrow" data-reveal>Chapter 06</p>
+          <h2 class="display" data-split>The rings</h2>
+          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+        </div>
+      </div></div>
+    </section>
+    <section class="slide" id="s-ring-explorer" data-title="Ring explorer" data-transition="fade">
+      <div class="slide__inner"><div class="slide__content placeholder">
+        <div>
+          <p class="eyebrow" data-reveal>Chapter 07</p>
+          <h2 class="display" data-split>Ring explorer</h2>
+          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+        </div>
+      </div></div>
+    </section>
+    <section class="slide" id="s-moons" data-title="A family of moons" data-transition="zoom">
+      <div class="slide__inner"><div class="slide__content placeholder">
+        <div>
+          <p class="eyebrow" data-reveal>Chapter 08</p>
+          <h2 class="display" data-split>A family of moons</h2>
+          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+        </div>
+      </div></div>
+    </section>
+    <section class="slide" id="s-titan" data-title="Titan" data-transition="slide">
+      <div class="slide__inner"><div class="slide__content placeholder">
+        <div>
+          <p class="eyebrow" data-reveal>Chapter 09</p>
+          <h2 class="display" data-split>Titan</h2>
+          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+        </div>
+      </div></div>
+    </section>
+    <section class="slide" id="s-enceladus" data-title="Enceladus" data-transition="slide">
+      <div class="slide__inner"><div class="slide__content placeholder">
+        <div>
+          <p class="eyebrow" data-reveal>Chapter 10</p>
+          <h2 class="display" data-split>Enceladus</h2>
+          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+        </div>
+      </div></div>
+    </section>
+    <section class="slide" id="s-atmosphere" data-title="Atmosphere & storms" data-transition="parallax">
+      <div class="slide__inner"><div class="slide__content placeholder">
+        <div>
+          <p class="eyebrow" data-reveal>Chapter 11</p>
+          <h2 class="display" data-split>Atmosphere & storms</h2>
+          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+        </div>
+      </div></div>
+    </section>
+    <section class="slide" id="s-cassini" data-title="The Cassini mission" data-transition="zoom">
+      <div class="slide__inner"><div class="slide__content placeholder">
+        <div>
+          <p class="eyebrow" data-reveal>Chapter 12</p>
+          <h2 class="display" data-split>The Cassini mission</h2>
+          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+        </div>
+      </div></div>
+    </section>
+    <section class="slide" id="s-observe" data-title="How to see it" data-transition="fade">
+      <div class="slide__inner"><div class="slide__content placeholder">
+        <div>
+          <p class="eyebrow" data-reveal>Chapter 13</p>
+          <h2 class="display" data-split>How to see it</h2>
+          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+        </div>
+      </div></div>
+    </section>
+    <section class="slide" id="s-facts" data-title="Fun facts" data-transition="parallax">
+      <div class="slide__inner"><div class="slide__content placeholder">
+        <div>
+          <p class="eyebrow" data-reveal>Chapter 14</p>
+          <h2 class="display" data-split>Fun facts</h2>
+          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+        </div>
+      </div></div>
+    </section>
+    <section class="slide" id="s-quiz" data-title="Quiz" data-transition="zoom">
+      <div class="slide__inner"><div class="slide__content placeholder">
+        <div>
+          <p class="eyebrow" data-reveal>Chapter 15</p>
+          <h2 class="display" data-split>Quiz</h2>
+          <p class="lead" data-reveal>Content arrives in stage 2.</p>
+        </div>
+      </div></div>
+    </section>
+
+  </main>
+
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
