@@ -57,6 +57,7 @@ html, body {
 
 button { font: inherit; color: inherit; }
 img, svg { display: block; }
+[hidden] { display: none !important; }
 ::selection { background: var(--gold); color: var(--space-0); }
 
 .sr-only {
@@ -1266,15 +1267,20 @@ img, svg { display: block; }
 
 /* Titan */
 .globe--titan { box-shadow: 0 0 80px 10px rgba(227, 154, 76, 0.35), 0 0 0 10px rgba(227, 154, 76, 0.12); }
+.globe--titan { background: linear-gradient(170deg, #7a5a36, #5a4128 40%, #8b6a40 70%, #4b3622); }
 .globe--titan .globe__surface {
+  right: auto;
+  width: 200%;
+  border-radius: 0;
   background:
     radial-gradient(18% 12% at 34% 24%, #1b2230 0 60%, transparent 62%),
-    radial-gradient(10% 8% at 46% 18%, #1b2230 0 60%, transparent 64%),
-    radial-gradient(22% 9% at 60% 70%, #2a2a2a 0 50%, transparent 60%),
-    radial-gradient(40% 20% at 50% 52%, #8a6a3e, transparent 70%),
-    linear-gradient(170deg, #7a5a36, #5a4128 40%, #8b6a40 70%, #4b3622);
-  background-size: 200% 100%;
-  animation: spin-surface 40s linear infinite;
+    radial-gradient(10% 8% at 48% 16%, #1b2230 0 60%, transparent 64%),
+    radial-gradient(22% 9% at 62% 70%, #2a2a2a 0 50%, transparent 60%),
+    radial-gradient(30% 18% at 20% 56%, rgba(150, 115, 70, 0.8), transparent 70%),
+    radial-gradient(14% 10% at 80% 40%, #24262c 0 55%, transparent 62%);
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+  animation: spin-strip 40s linear infinite;
 }
 .globe--titan .globe__haze {
   background: radial-gradient(circle at 40% 38%, #f3b46a, #d98c3e 45%, #a35d22 80%);
@@ -1288,19 +1294,24 @@ img, svg { display: block; }
   background: repeating-linear-gradient(175deg, rgba(255, 220, 170, 0.08) 0 14px, transparent 14px 34px);
 }
 .world--titan.is-clear .globe__haze { opacity: 0.12; }
-@keyframes spin-surface { to { background-position: -200% 0; } }
+@keyframes spin-strip { to { transform: translateX(-50%); } }
 
 /* Enceladus */
 .world--enceladus .world__visual { place-items: start center; padding-top: 4%; }
 .globe--enceladus { width: 56%; box-shadow: 0 0 70px 6px rgba(169, 212, 240, 0.35); }
+.globe--enceladus { background: radial-gradient(circle at 40% 35%, #ffffff, #dbeefa 50%, #a5c6dc 85%); }
 .globe--enceladus .globe__surface {
+  right: auto;
+  width: 200%;
+  border-radius: 0;
   background:
-    radial-gradient(8% 6% at 30% 40%, rgba(150, 180, 200, 0.5), transparent 70%),
-    radial-gradient(6% 5% at 62% 30%, rgba(150, 180, 200, 0.45), transparent 70%),
-    radial-gradient(10% 7% at 70% 55%, rgba(150, 180, 200, 0.4), transparent 70%),
-    radial-gradient(circle at 40% 35%, #ffffff, #dbeefa 50%, #a5c6dc 85%);
-  background-size: 200% 100%;
-  animation: spin-surface 50s linear infinite;
+    radial-gradient(8% 6% at 30% 40%, rgba(130, 165, 190, 0.45), transparent 70%),
+    radial-gradient(6% 5% at 62% 28%, rgba(130, 165, 190, 0.4), transparent 70%),
+    radial-gradient(10% 7% at 74% 58%, rgba(130, 165, 190, 0.35), transparent 70%),
+    radial-gradient(5% 4% at 12% 70%, rgba(130, 165, 190, 0.4), transparent 70%);
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+  animation: spin-strip 50s linear infinite;
 }
 .globe--enceladus .globe__stripes {
   background:
@@ -1599,3 +1610,174 @@ img, svg { display: block; }
 .quiz__bar { flex: 1; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
 .quiz__bar i { display: block; height: 100%; width: 100%; background: var(--gold); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); transition: transform 0.6s var(--ease-out); }
 .rings-intro .lead { text-shadow: 0 2px 18px rgba(4, 5, 10, 0.95), 0 0 2px rgba(4, 5, 10, 0.8); }
+
+/* ==========================================================================
+   STAGE 3 — Interactive pieces
+   ========================================================================== */
+
+/* ---------- Ring explorer ---------- */
+.ring-band { cursor: pointer; transition: opacity 0.4s; }
+.ring-band circle { transition: stroke 0.4s, stroke-opacity 0.4s; }
+.ring-band__edge { stroke: transparent; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.ring-band__hit { stroke: transparent; pointer-events: stroke; }
+.has-active .ring-band:not(.is-active):not(.is-hover) { opacity: 0.45; }
+.ring-band.is-hover { opacity: 1; }
+.ring-band.is-hover > circle:first-child { stroke-opacity: 1; }
+.ring-band.is-active > circle:first-child { stroke: var(--gold-hi); stroke-opacity: 0.95; }
+.ring-band.is-active .ring-band__edge { stroke: #fff6dc; }
+.rx-label text { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.3em; fill: var(--ink-soft); }
+.explorer__svg .ring-band.is-active { filter: drop-shadow(0 0 6px rgba(246, 220, 164, 0.6)); }
+
+/* ---------- Moons ---------- */
+.moon-orbit {
+  fill: none;
+  stroke: rgba(236, 226, 205, 0.16);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.4s;
+}
+.moon-orbit.is-selected { stroke: rgba(232, 194, 122, 0.75); }
+.moon { cursor: pointer; outline: none; transition: opacity 0.25s; }
+.moon__hit { fill: transparent; }
+.moon__glow { opacity: 0.18; }
+.moon__ring { fill: none; stroke: var(--gold); stroke-width: 1.5; opacity: 0; transform: scale(0.6); transition: opacity 0.3s, transform 0.5s var(--ease-spring); }
+.moon__label {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: var(--ink);
+  opacity: 0;
+  transition: opacity 0.3s;
+  paint-order: stroke;
+  stroke: rgba(4, 5, 10, 0.85);
+  stroke-width: 4px;
+}
+.moon:hover .moon__label, .moon:focus-visible .moon__label, .moon.is-selected .moon__label { opacity: 1; }
+.moon:hover .moon__ring, .moon:focus-visible .moon__ring { opacity: 0.5; transform: none; }
+.moon.is-selected .moon__ring { opacity: 1; transform: none; }
+.moon.is-selected .moon__label { fill: var(--gold-hi); }
+.moon-card__orb.is-iapetus { background: linear-gradient(105deg, #f2ecdf 0 48%, #241d17 52%), #241d17; box-shadow: 0 0 40px -6px #b9ad98, inset -18px -14px 30px rgba(0, 0, 0, 0.6); }
+.moons__system { aspect-ratio: 1.5; width: min(52vw, 760px); }
+.moons__anchor { width: 40%; left: 30%; top: 20%; }
+
+/* ---------- Enceladus plumes ---------- */
+.plumes i {
+  position: absolute;
+  left: var(--x0);
+  top: 0;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(235, 248, 255, 0.95), rgba(169, 212, 240, 0.2) 70%, transparent);
+  opacity: 0;
+  animation: plume var(--t) cubic-bezier(0.2, 0.6, 0.35, 1) var(--dl) infinite;
+}
+.plumes { width: 24%; margin-left: -12%; height: 0; top: 54%; }
+@keyframes plume {
+  0%   { transform: translate(0, 0) scale(0.4); opacity: 0; }
+  12%  { opacity: 0.9; }
+  100% { transform: translate(var(--x), var(--y)) scale(2.4); opacity: 0; }
+}
+.plumes::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 260px;
+  height: 300px;
+  margin-left: -130px;
+  background: radial-gradient(50% 100% at 50% 0%, rgba(200, 232, 255, 0.28), rgba(169, 212, 240, 0.08) 55%, transparent 80%);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent);
+          mask-image: linear-gradient(180deg, #000, transparent);
+  animation: plume-glow 3s ease-in-out infinite alternate;
+}
+@keyframes plume-glow { from { opacity: 0.6; } to { opacity: 1; } }
+.plumes.is-burst i { animation-duration: calc(var(--t) * 0.55); }
+.plumes.is-burst { filter: brightness(1.4); }
+.world--enceladus .globe { transition: box-shadow 0.6s; }
+.world--enceladus .world__visual:has(.is-burst) .globe { box-shadow: 0 0 110px 16px rgba(169, 212, 240, 0.55); }
+
+/* ---------- Telescope ---------- */
+.scope__caption {
+  margin: 16px 0 0;
+  min-height: 1.6em;
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+/* ---------- Quiz ---------- */
+.quiz__body { position: relative; }
+.quiz__q {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.2;
+}
+.quiz__options { display: grid; gap: 10px; }
+.quiz__opt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: rgba(4, 5, 10, 0.35);
+  text-align: left;
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color 0.3s, background 0.3s, transform 0.4s var(--ease-spring);
+}
+.quiz__opt:hover:not(:disabled) { border-color: var(--gold); background: rgba(232, 194, 122, 0.08); transform: translateX(4px); }
+.quiz__opt:disabled { cursor: default; opacity: 0.55; }
+.quiz__key {
+  display: grid;
+  place-items: center;
+  width: 28px; height: 28px;
+  flex: none;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold);
+}
+.quiz__opt.is-correct { opacity: 1; border-color: var(--ok); background: rgba(143, 211, 167, 0.12); }
+.quiz__opt.is-correct .quiz__key { background: var(--ok); border-color: var(--ok); color: var(--space-0); }
+.quiz__opt.is-wrong { opacity: 1; border-color: var(--danger); background: rgba(224, 120, 107, 0.1); animation: shake 0.45s; }
+.quiz__opt.is-wrong .quiz__key { background: var(--danger); border-color: var(--danger); color: var(--space-0); }
+@keyframes shake {
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+.quiz__feedback { margin-top: 18px; animation: content-swap 0.6s var(--ease-out); }
+.quiz__feedback p { margin: 0 0 16px; color: var(--ink-soft); font-size: 15px; }
+.quiz__feedback b.ok { color: var(--ok); }
+.quiz__feedback b.no { color: var(--danger); }
+.quiz__result { text-align: left; }
+.quiz__score { position: relative; margin: 0; font-family: var(--font-display); font-size: clamp(80px, 9vw, 120px); line-height: 1; color: var(--gold); }
+.quiz__score small { font-size: 0.35em; color: var(--muted); margin-left: 8px; }
+.quiz__msg { margin: 8px 0 6px; font-family: var(--font-display); font-style: italic; font-size: 24px; }
+.quiz__farewell { margin: 0 0 22px; color: var(--ink-soft); font-size: 15px; }
+.quiz__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.confetti { position: absolute; left: 0.4em; top: 50%; width: 0; height: 0; pointer-events: none; }
+.confetti i {
+  position: absolute;
+  width: 7px; height: 12px;
+  border-radius: 2px;
+  background: linear-gradient(var(--gold-hi), var(--gold-lo));
+  animation: confetti 1.8s var(--ease-out) var(--dl) forwards;
+  opacity: 0;
+}
+.confetti i:nth-child(3n) { background: var(--ice); width: 6px; height: 6px; border-radius: 50%; }
+.confetti i:nth-child(5n) { background: #fff; width: 4px; height: 4px; }
+@keyframes confetti {
+  0%   { transform: translate(0, 0) rotate(0); opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 120px)) rotate(var(--r)); opacity: 0; }
+}
