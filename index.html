@@ -13,6 +13,16 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='34' rx='29' ry='8' fill='none' stroke='%23e8c27a' stroke-width='3' transform='rotate(-16 32 32)'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23e8c27a'/%3E%3C/svg%3E">
 </head>
 <body>
+  <!-- Intro curtain -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro__inner">
+      <svg class="intro__mark" viewBox="0 0 64 64"><ellipse cx="32" cy="33" rx="29" ry="8" fill="none" stroke="#e8c27a" stroke-width="1.5" transform="rotate(-16 32 32)"/><circle cx="32" cy="32" r="12" fill="#e8c27a"/></svg>
+      <p class="intro__word">Saturn</p>
+      <div class="intro__line"><i></i></div>
+    </div>
+  </div>
+  <div class="cursor-light" aria-hidden="true"></div>
+
   <!-- Backdrop -->
   <div class="cosmos" aria-hidden="true">
     <div class="nebula"></div>
@@ -382,7 +392,7 @@
           <h2 class="display display--md" data-split>The <em>Cassini</em> mission</h2>
           <p class="lead" data-reveal>Cassini was a spacecraft built by NASA, Europe and Italy. It circled Saturn for 13 years and sent home a flood of pictures and discoveries.</p>
         </div>
-        <ol class="timeline" data-reveal></ol>
+        <ol class="timeline" data-reveal data-no-swipe></ol>
         <article class="panel timeline__panel" data-reveal aria-live="polite">
           <p class="panel__kicker"></p>
           <h3 class="panel__title"></h3>

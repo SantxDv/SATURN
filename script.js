@@ -210,7 +210,7 @@
         <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="${s.dur}s" repeatCount="indefinite"/></g>`).join("");
     }
 
-    const rings = `<g fill="none" transform="scale(1 ${sinB})">${ringlets}${spin}</g>`;
+    const rings = `<g fill="none" transform="scale(1 ${sinB})">${ringlets}</g>`;
     const shadow = `<g transform="scale(1 ${sinB})" clip-path="url(#${uid}-disc)"><rect x="-205" y="-620" width="410" height="620" fill="url(#${uid}-shadow)" transform="rotate(30)"/></g>`;
 
     // Cloud bands follow lines of latitude (front arcs only)
@@ -231,8 +231,12 @@
       return `<path d="${d}" stroke="${c}" stroke-opacity="${o * 0.5}" stroke-width="${w}"/><path d="${d}" stroke="${c}" stroke-opacity="${o * 0.6}" stroke-width="${w * 0.5}"/>`;
     }).join("");
 
+    // Four stacked SVGs share one set of defs. The big static ones are painted once;
+    // only the two light particle layers animate (each on its own GPU layer), so the
+    // ~300 ring circles are never repainted per frame.
+    const open = (cls) => `<svg class="saturn-svg ${cls}" viewBox="-500 -500 1000 1000" aria-hidden="true" focusable="false">`;
     return `
-<svg class="saturn-svg" viewBox="-500 -500 1000 1000" aria-hidden="true" focusable="false">
+${open("saturn-svg--static")}
   <defs>
     <linearGradient id="${uid}-body" gradientUnits="userSpaceOnUse" x1="0" y1="-200" x2="0" y2="200">
       <stop offset="0" stop-color="#7c6c4e"/><stop offset=".14" stop-color="#b79c6a"/>
@@ -261,8 +265,11 @@
     <clipPath id="${uid}-disc"><circle r="468"/></clipPath>
     <clipPath id="${uid}-planet"><circle r="${R}"/></clipPath>
   </defs>
+  <g transform="rotate(-16)"><g clip-path="url(#${uid}-back)">${rings}${shadow}</g></g>
+</svg>
+${open("saturn-svg--particles")}<g transform="rotate(-16)"><g clip-path="url(#${uid}-back)"><g fill="none" transform="scale(1 ${sinB})">${spin}</g></g></g></svg>
+${open("saturn-svg--static")}
   <g transform="rotate(-16)">
-    <g clip-path="url(#${uid}-back)">${rings}${shadow}</g>
     <circle r="232" fill="url(#${uid}-halo)"/>
     <g clip-path="url(#${uid}-planet)">
       <circle r="${R}" fill="url(#${uid}-body)"/>
@@ -273,7 +280,8 @@
     <circle r="${R - 1}" fill="none" stroke="url(#${uid}-rim)" stroke-width="2.5" opacity=".55"/>
     <g clip-path="url(#${uid}-front)">${rings}</g>
   </g>
-</svg>`;
+</svg>
+${open("saturn-svg--particles")}<g transform="rotate(-16)"><g clip-path="url(#${uid}-front)"><g fill="none" transform="scale(1 ${sinB})">${spin}</g></g></g></svg>`;
   }
 
   /* ---------- 4. Kinetic text & counters ---------- */
@@ -344,6 +352,7 @@
     current: null,
     init() {
       $(".saturn-svg-slot", this.el).innerHTML = buildSaturn("hero");
+      this.svgs = $$(".saturn-svg--particles", this.el);
     },
     layoutRect(el, slide) {
       // Sum layout offsets up to the slide (ignores CSS transforms on purpose)
@@ -369,8 +378,12 @@
         this.el.style.opacity = "0";
         this.el.style.transform = t.replace(/scale\([^)]*\)/, "scale(0.05)") || "scale(0.05)";
         this.el.classList.remove("is-bobbing");
+        clearTimeout(this._pause);
+        this._pause = setTimeout(() => this.svgs.forEach((v) => v.pauseAnimations?.()), 1200);
         return;
       }
+      clearTimeout(this._pause);
+      this.svgs.forEach((v) => v.unpauseAnimations?.());
       const r = this.layoutRect(a, slide);
       const s = r.w / 1000;
       const tx = r.x + r.w / 2 - 500;
@@ -556,7 +569,7 @@
       let acc = 0, wheelTimer;
       window.addEventListener("wheel", (e) => {
         if (document.body.classList.contains("menu-open")) return;
-        if (e.target.closest("[data-no-swipe]")) return;
+        if (e.target.closest("[data-no-swipe]") && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
         const dir = Math.sign(e.deltaY);
         if (this.canScroll(dir)) { acc = 0; return; }
         e.preventDefault();
@@ -577,11 +590,12 @@
         startedScrollable = !!e.target.closest("[data-no-swipe]");
       }, { passive: true });
       window.addEventListener("touchend", (e) => {
-        if (startedScrollable || document.body.classList.contains("menu-open")) return;
+        if (document.body.classList.contains("menu-open")) return;
         const t = e.changedTouches[0];
         const dx = t.clientX - sx, dy = t.clientY - sy;
         if (performance.now() - st > 800) return;
         if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 60) {
+          if (startedScrollable) return; // sideways scrolling inside a strip
           dx < 0 ? this.next() : this.prev();
         } else if (Math.abs(dy) > 70) {
           const dir = dy < 0 ? 1 : -1;
@@ -1249,9 +1263,28 @@
 
   // Start once fonts are ready so text splitting measures correctly
   const start = () => {
-    deck.init();
-    requestAnimationFrame(() => document.body.classList.add("is-ready"));
+    if (isTouch) $(".hint").innerHTML = "Swipe or tap the arrows";
+    // Let the intro breathe for a moment, then lift the curtain and fly Saturn in
+    setTimeout(() => {
+      document.body.classList.add("is-ready");
+      deck.init();
+    }, reduceMotion ? 0 : 900);
   };
+
+  // Soft light that follows the pointer (desktop only)
+  if (!isTouch && !reduceMotion) {
+    const light = $(".cursor-light");
+    let lx = innerWidth / 2, ly = innerHeight / 2, tx = lx, ty = ly, on = false;
+    window.addEventListener("pointermove", (e) => {
+      tx = e.clientX; ty = e.clientY;
+      if (!on) { on = true; light.classList.add("is-on"); loop(); }
+    }, { passive: true });
+    const loop = () => {
+      lx = lerp(lx, tx, 0.12); ly = lerp(ly, ty, 0.12);
+      light.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0)`;
+      if (Math.abs(lx - tx) + Math.abs(ly - ty) > 0.5) requestAnimationFrame(loop); else on = false;
+    };
+  }
   if (document.fonts && document.fonts.ready) {
     Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]).then(start);
   } else start();
